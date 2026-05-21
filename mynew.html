@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDB Fashions - Professional Web Design</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* 🌲 පින්තූරයේ තියෙන ලස්සන තද නිල්/කොළ (Teal) Gradient පසුබිම */
+            background: linear-gradient(180deg, #02334a 0%, #034863 40%, #065b7a 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px 15px 100px 15px; /* යටින් බොත්තම් වලට ඉඩ තැබීමට */
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 💜 Touch Ripple Animation Style */
+        .ripple {
+            position: absolute;
+            background: radial-gradient(circle, rgba(214, 162, 232, 0.5) 0%, rgba(155, 89, 182, 0) 70%);
+            border: 2px solid rgba(224, 86, 253, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: rippleAnimation 0.8s ease-out forwards;
+            z-index: 1;
+        }
+
+        @keyframes rippleAnimation {
+            0% { width: 0px; height: 0px; opacity: 1; }
+            100% { width: 400px; height: 400px; opacity: 0; }
+        }
+
+        /* ප්‍රධාන Container එක */
+        .container {
+            max-width: 450px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* 🖼️ KDB ලෝගෝ කාඩ් එක */
+        .logo-card {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+        }
+
+        .logo-card img {
+            width: 100%;
+            border-radius: 18px;
+            object-fit: cover;
+        }
+
+        /* 📊 Audio/Visualizer Wave බාර් ටික */
+        .wave-container {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 30px;
+            margin-bottom: 15px;
+            align-self: flex-start;
+            padding-left: 10px;
+        }
+
+        .bar {
+            width: 4px;
+            background-color: #38bdf8;
+            border-radius: 2px;
+            animation: bounce 1.2s ease-in-out infinite alternate;
+        }
+        /* බාර් එකෙන් එකට උස සහ ඇනිමේෂන් වේගය වෙනස් කිරීම */
+        .bar:nth-child(1) { height: 12px; animation-delay: -0.1s; }
+        .bar:nth-child(2) { height: 24px; animation-delay: -0.3s; }
+        .bar:nth-child(3) { height: 16px; animation-delay: -0.6s; }
+        .bar:nth-child(4) { height: 28px; animation-delay: -0.2s; }
+        .bar:nth-child(5) { height: 18px; animation-delay: -0.5s; }
+        .bar:nth-child(6) { height: 22px; animation-delay: -0.4s; }
+        .bar:nth-child(7) { height: 14px; animation-delay: -0.7s; }
+
+        @keyframes bounce {
+            0% { transform: scaleY(0.4); }
+            100% { transform: scaleY(1.1); }
+        }
+
+        /* 📝 ප්‍රධාන විස්තර */
+        .info-section {
+            width: 100%;
+            text-align: left;
+            padding: 0 10px;
+            margin-bottom: 30px;
+        }
+
+        .info-section h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        .info-section p {
+            color: #94a3b8;
+            font-size: 15.5px;
+            line-height: 1.6;
+        }
+
+        /* ❓ FAQ කොටස */
+        .faq-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-section h2 {
+            color: #64748b;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 5px;
+            padding-left: 10px;
+        }
+
+        /* 🗂️ FAQ Cards (Glassmorphism ලුක් එක) */
+        .faq-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .faq-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .faq-card h3 {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .faq-card p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* 📞 යටින්ම තියෙන පාවෙන Contact Bar එක */
+        .dock-wrapper {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 380px;
+            z-index: 100;
+        }
+
+        .contact-dock {
+            background: rgba(10, 45, 61, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        /* වමේ තියෙන රවුම් KDB mini logo එක */
+        .mini-logo {
+            width: 40px;
+            height: 40px;
+            background-color: #000000;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #e2b469; /* රන්වන් පාට */
+            font-weight: bold;
+            font-size: 11px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .icon-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            background: #38bdf8;
+            color: #02334a;
+            transform: scale(1.1);
+        }
+        
+        /* WhatsApp බටන් එකට කොළ පාට hover එකක් */
+        .icon-btn.wa:hover {
+            background: #22c55e;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo-card">
+            <img src="https://i.ibb.co/6wD2Z1x/kdb-logo.jpg" alt="KDB Fashions">
+        </div>
+
+        <div class="wave-container">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <div class="info-section">
+            <h1>Professional Web Design<br>Services</h1>
+            <p>We provide expert web design and development services to create stunning and functional websites tailored to your business needs.</p>
+        </div>
+
+        <div class="faq-section">
+            <h2>Faqs</h2>
+            
+            <div class="faq-card">
+                <h3>What services do you offer?</h3>
+                <p>We offer web design, development, and maintenance services.</p>
+            </div>
+
+            <div class="faq-card">
+                <h3>How long does it take to build a website?</h3>
+                <p>The timeline typically ranges from 4 to 8 weeks depending on the project scope.</p>
+            </div>
+
+            <div class="faq-card">
+                <h3>Do you provide website maintenance?</h3>
+                <p>Yes, we offer ongoing maintenance and support for all our websites.</p>
+            </div>
+
+            <div class="faq-card">
+                <h3>Can you optimize my website for SEO?</h3>
+                <p>Absolutely, we incorporate SEO best practices into all our projects.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dock-wrapper">
+        <div class="contact-dock">
+            <div class="mini-logo">KDB</div>
+            <div class="icon-group">
+                <a href="tel:+94771234567" class="icon-btn"><i class="fa-solid fa-phone"></i></a>
+                <a href="https://wa.me/94771234567" class="icon-btn wa"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="mailto:info@kdb.com" class="icon-btn"><i class="fa-solid fa-envelope"></i></a>
+                <a href="#" class="icon-btn"><i class="fa-solid fa-location-dot"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 💜 Background Touch Ripple Effect
+        window.addEventListener('click', function(e) {
+            // බටන් හෝ ලින්ක්ස් උඩ ක්ලික් කරද්දී රිපල් එක නොවදින්න
+            if(e.target.closest('.icon-btn') || e.target.closest('.mini-logo')) return;
+
+            let ripple = document.createElement('div');
+            ripple.classList.add('ripple');
+            document.body.appendChild(ripple);
+
+            let x = e.clientX + window.scrollX;
+            let y = e.clientY + window.scrollY;
+
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+
+            setTimeout(() => {
+                ripple.remove();
+            }, 800);
+        });
+    </script>
+
+</body>
+</html>
